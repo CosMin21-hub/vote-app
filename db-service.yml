@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres #should be the same as the pod name
+  labels:
+    app: postgres
+spec:
+  # if type not specified then default type is ClusterIP
+  # ClusterIP is used for inside cluster communication
+  #type: ClusterIP
+  ports:
+    - name: postgres-service
+      port: 5432
+      targetPort: 5432 # should be the same with containerPort of the pod
+  selector:
+    app: postgres # should be the same with the label of the pod

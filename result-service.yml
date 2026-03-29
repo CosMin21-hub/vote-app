@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: result #should be the same as the pod name
+  labels:
+    app: result
+spec:
+  type: NodePort # NodePort or LoadBalancer is used for outside cluster communication
+  ports:
+    - name: result-service
+      port: 8081 # accessible only inside cluster using <service-name>:8080
+      targetPort: 80 # should be the same with containerPort of the pod
+      nodePort: 31001 # accessible from outside cluster using <NodeIP>:31001
+  selector:
+    app: result # should be the same with the label of the pod
