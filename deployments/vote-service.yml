@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote #should be the same as the pod name
+  labels:
+    app: vote
+spec:
+  type: NodePort # NodePort or LoadBalancer is used for outside cluster communication
+  ports:
+    - name: vote-service
+      port: 8080 # accessible only inside cluster using <service-name>:8080
+      targetPort: 80 # should be the same with containerPort of the pod
+      nodePort: 31000 # accessible from outside cluster using <NodeIP>:31000
+  selector:
+    app: vote # should be the same with the label of the pod
